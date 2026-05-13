@@ -1,575 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Airline Savings Counter</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic&family=Noto+Sans+JP&family=Noto+Sans+KR&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg:#f2f7ff;
-      --surface:#ffffff;
-      --ink:#13223b;
-      --muted:#5f6f8b;
-      --brand:#2a6cff;
-      --brand-2:#4ac2ff;
-      --ok:#1fa86a;
-      --ok-soft:#e8f8f0;
-      --line:#e2eaf7;
-      --shadow:0 24px 50px rgba(18,42,88,0.12);
-      --flip-bg:#1f2937;
-      --flip-edge:#0f172a;
-      --flip-text:#f8fbff;
-      --radius-xl:24px;
-    }
-
-    *{box-sizing:border-box}
-    html,body{
-      margin:0;
-      padding:0;
-      background:linear-gradient(180deg,#eef5ff 0%, #f7fbff 34%, #f9fafc 100%);
-      color:var(--ink);
-      font-family:"Google Sans","Inter","Noto Sans JP","Noto Sans KR","Noto Sans Arabic",system-ui,sans-serif;
-      text-rendering:optimizeLegibility;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-    }
-
-    .container{
-      width:min(1120px,92vw);
-      margin:0 auto;
-      padding:28px 0 40px;
-    }
-
-    .hero{
-      background:radial-gradient(circle at 20% 15%, #d7ebff 0%, #edf5ff 45%, #ffffff 100%);
-      border:1px solid #d7e7ff;
-      border-radius:var(--radius-xl);
-      box-shadow:var(--shadow);
-      padding:30px;
-      overflow:hidden;
-      position:relative;
-    }
-
-    .hero::after{
-      content:"";
-      position:absolute;
-      width:360px;
-      height:360px;
-      border-radius:50%;
-      right:-140px;
-      top:-180px;
-      background:radial-gradient(circle,#7dc3ff55 0%,transparent 65%);
-      pointer-events:none;
-    }
-
-    .hero-top{
-      display:flex;
-      align-items:flex-end;
-      justify-content:space-between;
-      gap:16px;
-      flex-wrap:wrap;
-      margin-bottom:20px;
-    }
-
-    .eyebrow{
-      font-size:12px;
-      color:#3f6ec7;
-      text-transform:uppercase;
-      letter-spacing:.08em;
-      font-weight:700;
-      display:flex;
-      align-items:center;
-      gap:8px;
-    }
-
-    .dot{
-      width:8px;
-      height:8px;
-      border-radius:50%;
-      background:#21a86f;
-      box-shadow:0 0 0 0 rgba(33,168,111,0.45);
-      animation:pulse 1.4s ease-in-out infinite;
-    }
-
-    @keyframes pulse{
-      0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(33,168,111,0.45)}
-      50%{opacity:.58;box-shadow:0 0 0 8px rgba(33,168,111,0)}
-    }
-
-    h1{
-      margin:8px 0 8px;
-      font-size:clamp(1.65rem,2.7vw,2.4rem);
-      line-height:1.2;
-      letter-spacing:-.02em;
-    }
-
-    .hero-note{
-      margin:0;
-      color:var(--muted);
-      font-size:15px;
-      max-width:60ch;
-    }
-
-    .stats{
-      display:flex;
-      gap:12px;
-      flex-wrap:wrap;
-      justify-content:flex-end;
-    }
-
-    .stat{
-      min-width:148px;
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:14px;
-      padding:10px 12px;
-    }
-
-    .stat-label{
-      font-size:11px;
-      color:#7090c1;
-      text-transform:uppercase;
-      letter-spacing:.08em;
-      margin-bottom:4px;
-      font-weight:700;
-    }
-    .stat-value{
-      font-weight:700;
-      font-size:18px;
-      color:#1f3f78;
-    }
-
-    .flipboard{
-      margin-top:14px;
-      background:linear-gradient(180deg,#111d30 0%,#182640 100%);
-      border:1px solid #27344f;
-      border-radius:18px;
-      padding:18px 14px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:8px;
-      flex-wrap:nowrap;
-      overflow-x:auto;
-    }
-
-    .flip-char{
-      position:relative;
-      width:54px;
-      height:72px;
-      border-radius:8px;
-      border:1px solid #30415f;
-      background:linear-gradient(180deg,#25344f 0%, #1b273f 100%);
-      color:var(--flip-text);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size:42px;
-      font-weight:800;
-      font-family:"Inter",system-ui,sans-serif;
-      letter-spacing:-0.04em;
-      box-shadow:inset 0 -2px 0 #0e1628, inset 0 2px 0 #43526e;
-      transform-style:preserve-3d;
-      transition:transform .48s cubic-bezier(.17,.67,.35,1.25), background .2s ease;
-    }
-
-    .flip-char::before{
-      content:"";
-      position:absolute;
-      left:0;
-      right:0;
-      top:50%;
-      height:1px;
-      background:#0d1525;
-      opacity:.75;
-      transform:translateY(-0.5px);
-    }
-
-    .flip-char.flip{
-      transform:rotateX(360deg);
-      background:linear-gradient(180deg,#2d3f61 0%, #1f2d48 100%);
-    }
-
-    .money-label{
-      margin:14px 0 0;
-      text-align:center;
-      color:#9db2d9;
-      font-size:12px;
-      letter-spacing:.05em;
-      text-transform:uppercase;
-      font-weight:700;
-    }
-
-    .feed-section{
-      margin-top:20px;
-      background:var(--surface);
-      border:1px solid var(--line);
-      border-radius:var(--radius-xl);
-      box-shadow:0 20px 40px rgba(15,40,80,0.08);
-      overflow:hidden;
-    }
-
-    .feed-header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:20px 22px 12px;
-      border-bottom:1px solid #edf2fb;
-    }
-
-    .feed-title{
-      font-size:12px;
-      font-weight:700;
-      color:#4b617f;
-      letter-spacing:0.06em;
-      text-transform:uppercase;
-      display:flex;
-      align-items:center;
-      gap:8px;
-    }
-
-    .feed-count{
-      font-size:12px;
-      color:#8a9ab5;
-      font-weight:600;
-    }
-
-    .feed-viewport{
-      overflow:hidden;
-      padding:10px 18px 18px;
-      display:flex;
-      flex-direction:column;
-      gap:8px;
-      position:relative;
-      min-height:412px;
-      background:linear-gradient(180deg,#fbfdff 0%,#f8fbff 100%);
-    }
-
-    .feed-viewport::before,
-    .feed-viewport::after{
-      content:"";
-      position:absolute;
-      left:0;
-      right:0;
-      height:45px;
-      z-index:10;
-      pointer-events:none;
-    }
-    .feed-viewport::before{top:0;background:linear-gradient(to bottom,#f9fcff,transparent);}
-    .feed-viewport::after{bottom:0;background:linear-gradient(to top,#f9fcff,transparent);}
-
-    .feed-row{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      transition:opacity .28s ease, transform .28s ease;
-    }
-
-    .bar{
-      flex:1;
-      background:#fff;
-      border:1px solid #e6eefb;
-      border-radius:999px;
-      padding:9px 14px;
-      display:flex;
-      align-items:center;
-      gap:10px;
-      font-size:13px;
-      color:#223355;
-      white-space:nowrap;
-      overflow:hidden;
-      min-height:44px;
-      animation:slideIn .34s ease-out;
-      box-shadow:0 1px 0 #eff4fd;
-    }
-    .bar.new{animation:slideIn .25s ease-out;}
-    @keyframes slideIn{
-      from{opacity:0;transform:translateY(-8px);}
-      to{opacity:1;transform:translateY(0);}
-    }
-
-    .bar-flag{
-      width:22px;
-      height:22px;
-      border-radius:50%;
-      border:1px solid #d6e2f6;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background:#f4f8ff;
-      font-size:10px;
-      color:#4b5d7a;
-      flex-shrink:0;
-      font-weight:700;
-    }
-    .bar-airline{font-size:12px;font-weight:700;color:#2563eb;flex-shrink:0;min-width:56px;}
-    .bar-route{font-size:12px;color:#5e7294;flex-shrink:0;}
-    .bar-divider{width:1px;height:14px;background:#e8effb;flex-shrink:0;}
-    .bar-native{font-size:12px;color:#7283a3;flex-shrink:0;max-width:130px;overflow:hidden;text-overflow:ellipsis;}
-    .bar-bags{font-size:12px;color:#5e7294;flex-shrink:0;display:flex;align-items:center;gap:4px;}
-    .bar-bags svg{width:13px;height:13px;flex-shrink:0;}
-    .bar-spacer{flex:1;}
-    .bar-saving{
-      font-size:13px;font-weight:700;color:#1a8f5d;
-      flex-shrink:0;
-      background:var(--ok-soft);
-      padding:3px 10px;
-      border-radius:100px;
-    }
-    .bar-time{font-size:11px;color:#9aabc8;flex-shrink:0;}
-
-    .bar-tag{
-      font-size:11px;
-      font-weight:600;
-      padding:2px 8px;
-      border-radius:100px;
-      flex-shrink:0;
-    }
-    .tag-first{background:#ffeceb;color:#c7382b;}
-    .tag-checked{background:#eaf0ff;color:#2f5fcc;}
-    .tag-carry{background:#fff6de;color:#9a5a00;}
-    .tag-oversize{background:#f4ecff;color:#5e22c0;}
-
-    @media (max-width:820px){
-      .hero{padding:22px}
-      .flip-char{width:44px;height:62px;font-size:32px}
-      .bar-native{max-width:85px}
-      .feed-header{padding:16px 16px 10px}
-      .feed-viewport{padding:8px 12px 14px}
-    }
-  </style>
-</head>
-<body>
-  <main class="container">
-    <section class="hero" aria-label="Live baggage fee savings counter">
-      <div class="hero-top">
-        <div>
-          <div class="eyebrow"><span class="dot"></span>Live Global Tracker</div>
-          <h1>Air travelers are saving on baggage fees right now</h1>
-          <p class="hero-note">Retro split-flap style counter with live mock entries from major routes and airlines.</p>
-        </div>
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-label">Today</div>
-            <div class="stat-value" id="today-total">$0</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">Last Minute</div>
-            <div class="stat-value" id="rpm">0 / min</div>
-          </div>
-        </div>
-      </div>
-      <div class="flipboard" id="flipboard" aria-live="polite" aria-label="Total dollars saved"></div>
-      <p class="money-label">TOTAL SAVED (USD)</p>
-    </section>
-
-    <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Live feed of flight baggage fee savings from around the world</h2>
-
-    <section class="feed-section">
-      <div class="feed-header">
-        <div class="feed-title"><span class="dot"></span>Live savings feed</div>
-        <div class="feed-count" id="feed-count">0 savings logged</div>
-      </div>
-      <div class="feed-viewport" id="feed-viewport"></div>
-    </section>
-  </main>
-
-  <script>
-    const ROWS = 8;
-    const INTERVAL_MS = 650;
-    let totalCount = 0;
-    let totalSavedUsd = 0;
-    let eventsInLastMinute = 0;
-    const rpmWindow = [];
-
-    const airlines = [
-      { code: "BA", name: "British Airways", mark: "UK", currency: "GBP", sym: "GBP", mult: 0.79 },
-      { code: "LH", name: "Lufthansa", mark: "DE", currency: "EUR", sym: "EUR", mult: 0.92 },
-      { code: "AF", name: "Air France", mark: "FR", currency: "EUR", sym: "EUR", mult: 0.92 },
-      { code: "EK", name: "Emirates", mark: "AE", currency: "AED", sym: "AED", mult: 3.67 },
-      { code: "SQ", name: "Singapore Air", mark: "SG", currency: "SGD", sym: "SGD", mult: 1.35 },
-      { code: "AA", name: "American", mark: "US", currency: "USD", sym: "USD", mult: 1 },
-      { code: "DL", name: "Delta", mark: "US", currency: "USD", sym: "USD", mult: 1 },
-      { code: "JL", name: "JAL", mark: "JP", currency: "JPY", sym: "JPY", mult: 149 },
-      { code: "KE", name: "Korean Air", mark: "KR", currency: "KRW", sym: "KRW", mult: 1320 },
-      { code: "QR", name: "Qatar Airways", mark: "QA", currency: "QAR", sym: "QAR", mult: 3.64 },
-      { code: "TK", name: "Turkish Airlines", mark: "TR", currency: "TRY", sym: "TRY", mult: 32.1 },
-      { code: "CA", name: "Air China", mark: "CN", currency: "CNY", sym: "CNY", mult: 7.2 },
-      { code: "AI", name: "Air India", mark: "IN", currency: "INR", sym: "INR", mult: 83.1 },
-      { code: "AZ", name: "ITA Airways", mark: "IT", currency: "EUR", sym: "EUR", mult: 0.92 },
-      { code: "FR", name: "Ryanair", mark: "IE", currency: "EUR", sym: "EUR", mult: 0.92 },
-      { code: "LA", name: "LATAM", mark: "BR", currency: "BRL", sym: "BRL", mult: 4.97 },
-      { code: "QF", name: "Qantas", mark: "AU", currency: "AUD", sym: "AUD", mult: 1.53 },
-      { code: "SA", name: "South African", mark: "ZA", currency: "ZAR", sym: "ZAR", mult: 18.6 }
-    ];
-
-    const routes = [
-      ["JFK", "LHR"], ["CDG", "DXB"], ["SIN", "SYD"], ["NRT", "LAX"], ["ICN", "ORD"],
-      ["BOM", "LHR"], ["GRU", "MIA"], ["CPT", "AMS"], ["IST", "JFK"], ["PEK", "FRA"],
-      ["MEX", "MAD"], ["DXB", "BKK"], ["SYD", "AKL"], ["ZRH", "NYC"], ["HND", "CDG"],
-      ["MUC", "DFW"], ["BCN", "GRU"], ["DOH", "LHR"], ["YYZ", "LHR"], ["DEL", "SIN"]
-    ];
-
-    const native = [
-      "東京 -> ロサンゼルス", "서울 -> 시카고", "北京 -> 法兰克福", "دبي -> بانكوك",
-      "मुंबई -> लंदन", "Sao Paulo -> Miami", "موسكو -> دبي", "上海 -> 纽约",
-      "Istanbul -> NYC", "東京 -> パリ", "방콕 -> 서울", "دبي -> لندن",
-      "मुंबई -> सिंगापुर", "北京 -> 洛杉矶", "القاهرة -> دبي"
-    ];
-
-    const bagTypes = [
-      { label: "Checked bag", tag: "tag-checked", bags: 1 },
-      { label: "Checked bag", tag: "tag-checked", bags: 2 },
-      { label: "Carry-on", tag: "tag-carry", bags: 1 },
-      { label: "First bag free", tag: "tag-first", bags: 1 },
-      { label: "Oversize", tag: "tag-oversize", bags: 1 }
-    ];
-
-    const savingsUSD = [18,22,25,28,30,32,35,38,40,42,45,48,50,55,60,65,70,75,80,90,95,100,110,120];
-
-    function timeAgo() {
-      const s = Math.floor(Math.random() * 55) + 1;
-      return s < 5 ? "just now" : s + "s ago";
-    }
-
-    function bagIcon() {
-      return '<svg viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="9" height="8" rx="1.5" stroke="#9aa0a6" stroke-width="1"/><path d="M4.5 4V3a1.5 1.5 0 013 0v1" stroke="#9aa0a6" stroke-width="1"/><line x1="6.5" y1="6" x2="6.5" y2="10" stroke="#9aa0a6" stroke-width="1"/></svg>';
-    }
-
-    function formatCurrency(value) {
-      return "$" + value.toLocaleString("en-US");
-    }
-
-    function makeEntry() {
-      const a = airlines[Math.floor(Math.random() * airlines.length)];
-      const r = routes[Math.floor(Math.random() * routes.length)];
-      const n = Math.random() > 0.45 ? native[Math.floor(Math.random() * native.length)] : null;
-      const b = bagTypes[Math.floor(Math.random() * bagTypes.length)];
-      const usd = savingsUSD[Math.floor(Math.random() * savingsUSD.length)];
-      const localAmt = Math.round(usd * a.mult);
-      const localFmt = localAmt.toLocaleString();
-      const bags = b.bags > 1 ? "x" + b.bags : "";
-      return { a, r, n, b, usd, localFmt, localSym: a.sym, bags };
-    }
-
-    function renderBar(e, isNew) {
-      const div = document.createElement("div");
-      div.className = "feed-row";
-      const bar = document.createElement("div");
-      bar.className = "bar" + (isNew ? " new" : "");
-
-      bar.innerHTML =
-        '<span class="bar-flag">' + e.a.mark + "</span>" +
-        '<span class="bar-airline">' + e.a.code + "</span>" +
-        '<span class="bar-route">' + e.r[0] + " -> " + e.r[1] + "</span>" +
-        (e.n ? '<span class="bar-divider"></span><span class="bar-native">' + e.n + "</span>" : "") +
-        '<span class="bar-divider"></span>' +
-        '<span class="bar-bags">' + bagIcon() + e.b.label + (e.bags ? " " + e.bags : "") + "</span>" +
-        '<span class="bar-tag ' + e.b.tag + '">' + e.b.label + "</span>" +
-        '<span class="bar-spacer"></span>' +
-        '<span class="bar-saving">saved $' + e.usd + " (" + e.localSym + " " + e.localFmt + ")</span>" +
-        '<span class="bar-time">' + timeAgo() + "</span>";
-
-      div.appendChild(bar);
-      return div;
-    }
-
-    const viewport = document.getElementById("feed-viewport");
-    const countEl = document.getElementById("feed-count");
-    const todayTotalEl = document.getElementById("today-total");
-    const rpmEl = document.getElementById("rpm");
-    const flipboard = document.getElementById("flipboard");
-
-    function boardString(value) {
-      return value.toLocaleString("en-US").padStart(9, "0");
-    }
-
-    function ensureBoardChars(text) {
-      const chars = text.split("");
-      while (flipboard.children.length < chars.length) {
-        const cell = document.createElement("div");
-        cell.className = "flip-char";
-        cell.textContent = "0";
-        flipboard.appendChild(cell);
-      }
-      while (flipboard.children.length > chars.length) {
-        flipboard.removeChild(flipboard.lastChild);
-      }
-    }
-
-    function updateFlipboard(value) {
-      const text = boardString(value);
-      ensureBoardChars(text);
-      for (let i = 0; i < text.length; i++) {
-        const cell = flipboard.children[i];
-        const next = text[i];
-        const current = cell.textContent;
-        if (current !== next) {
-          cell.classList.remove("flip");
-          void cell.offsetWidth;
-          cell.classList.add("flip");
-          setTimeout(() => { cell.textContent = next; }, 150);
-        }
-      }
-    }
-
-    function updateRates(nowMs) {
-      rpmWindow.push(nowMs);
-      while (rpmWindow.length && nowMs - rpmWindow[0] > 60000) rpmWindow.shift();
-      eventsInLastMinute = rpmWindow.length;
-      rpmEl.textContent = eventsInLastMinute + " / min";
-    }
-
-    function registerEntry(usd) {
-      totalCount += 1;
-      totalSavedUsd += usd;
-      countEl.textContent = totalCount.toLocaleString("en-US") + " savings logged";
-      todayTotalEl.textContent = formatCurrency(totalSavedUsd);
-      updateFlipboard(totalSavedUsd);
-      updateRates(Date.now());
-    }
-
-    function init() {
-      for (let i = 0; i < ROWS; i++) {
-        const entry = makeEntry();
-        viewport.appendChild(renderBar(entry, false));
-        registerEntry(entry.usd);
-      }
-    }
-
-    function tick() {
-      const numNew = Math.random() < 0.35 ? 2 : 1;
-
-      for (let i = 0; i < numNew; i++) {
-        const entry = makeEntry();
-        const newRow = renderBar(entry, true);
-        viewport.insertBefore(newRow, viewport.firstChild);
-        registerEntry(entry.usd);
-
-        if (viewport.children.length > ROWS + 2) {
-          const last = viewport.lastElementChild;
-          if (last) {
-            last.style.opacity = "0";
-            last.style.transform = "translateY(6px)";
-            setTimeout(() => {
-              if (last.parentNode) last.parentNode.removeChild(last);
-            }, 280);
-          }
-        }
-      }
-    }
-
-    init();
-    setInterval(tick, INTERVAL_MS);
-  </script>
-</body>
-</html>
-<!doctype html>
-<html lang="en">
-<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AeroSave Live Counter</title>
@@ -758,6 +189,7 @@
       width: 100%;
       height: 50%;
       display: flex;
+      align-items: center;
       justify-content: center;
       color: #f6fbff;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -771,30 +203,38 @@
 
     .digit-top {
       top: 0;
-      align-items: flex-end;
-      padding-bottom: 1px;
       background: linear-gradient(180deg, #406aa4 0%, #2b4f7d 92%);
       border-bottom: 1px solid rgba(163, 197, 241, 0.35);
     }
 
     .digit-bottom {
       bottom: 0;
-      align-items: flex-start;
-      padding-top: 1px;
       background: linear-gradient(180deg, #274971 0%, #1b334f 100%);
     }
 
     .digit-flip {
       top: 0;
       height: 50%;
-      align-items: flex-end;
-      padding-bottom: 1px;
       transform-origin: bottom;
       background: linear-gradient(180deg, #4b77b7 0%, #2f5586 100%);
       border-bottom: 1px solid rgba(198, 220, 248, 0.35);
       z-index: 3;
       transform: rotateX(0deg);
       opacity: 0;
+    }
+
+    .digit-text {
+      display: block;
+      transform: translateY(0);
+    }
+
+    .digit-top .digit-text,
+    .digit-flip .digit-text {
+      transform: translateY(50%);
+    }
+
+    .digit-bottom .digit-text {
+      transform: translateY(-50%);
     }
 
     .digit-card.flip .digit-flip {
@@ -1071,6 +511,96 @@
         display: none;
       }
     }
+
+    /* ── Spirit Banner ───────────────────────────────── */
+    .spirit-banner {
+      background: #FFDE00;
+      border-top: 3px solid #c8a800;
+      border-bottom: 3px solid #c8a800;
+    }
+    .spirit-banner .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .spirit-badge {
+      display: inline-block;
+      background: #1a1a1a;
+      color: #FFDE00;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .spirit-headline {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin: 0 0 8px;
+      line-height: 1.2;
+    }
+    .spirit-body {
+      font-size: 14px;
+      color: #2a2a2a;
+      margin: 0 0 8px;
+      line-height: 1.5;
+    }
+    .spirit-note {
+      font-size: 12px;
+      color: #555;
+    }
+    .spirit-ad {
+      background: #fffbea;
+      border: 2px solid #f5d000;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .spirit-ad-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 8px;
+    }
+    .spirit-ad-flag {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+    .spirit-ad-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin: 0 0 6px;
+    }
+    .spirit-ad-body {
+      font-size: 13px;
+      color: #444;
+      margin: 0 0 14px;
+    }
+    .spirit-ad-cta {
+      display: inline-block;
+      background: #1a1a1a;
+      color: #FFDE00;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .spirit-ad-cta:hover { background: #333; }
+    @media (max-width: 720px) {
+      .spirit-banner .container { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1083,9 +613,9 @@
               <span class="hero-label-dot"></span>
               Live global savings
             </div>
-            <h1>Track live baggage fee savings in a retro flipboard countdown.</h1>
+            <h1>Join the Movement! Save on Baggage Fees!</h1>
             <p class="hero-copy">
-              A mock airline-inspired dashboard showing worldwide savings events as they happen.
+              Join millions of travelers worldwide who are saving on baggage fees with AeroSave. See real-time savings from our users around the globe and be part of the change in how we travel light and save big!
             </p>
           </div>
           <aside class="hero-meta">
@@ -1098,6 +628,32 @@
           <p class="flipboard-label">Total customer savings (USD)</p>
           <div class="flip-grid" id="flip-grid" aria-live="polite"></div>
           <p class="counter-caption">Simulated live total updates every second</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spirit-banner">
+      <div class="container">
+        <div class="spirit-news">
+          <span class="spirit-badge">✈ Breaking News</span>
+          <h2 class="spirit-headline">Spirit Airlines Has Shut Down</h2>
+          <p class="spirit-body">
+            The movement is working. When airlines profit off your luggage, travelers push back —
+            and now one has folded. Every bag you saved on is a vote for fairer travel.
+          </p>
+          <p class="spirit-note">Spirit Airlines filed for bankruptcy in November 2024 and ceased operations.</p>
+        </div>
+        <div class="spirit-ad">
+          <p class="spirit-ad-tag">✨ Sponsored</p>
+          <div class="spirit-ad-flag">🗾</div>
+          <p class="spirit-ad-title">Japan Travel Hacks</p>
+          <p class="spirit-ad-body">
+            Skip the baggage fees and explore Japan for less.<br>
+            Flights, tips &amp; deals — all on Instagram.
+          </p>
+          <a class="spirit-ad-cta" href="https://www.instagram.com/travelhack_jp" target="_blank" rel="noopener">
+            Follow @travelhack_jp →
+          </a>
         </div>
       </div>
     </section>
@@ -1157,7 +713,7 @@
       "東京→ロサンゼルス", "서울 → 시카고", "北京→法兰克福", "دبي → بانكوك",
       "मुंबई → लंदन", "Sao Paulo → Miami", "Moskva → Dubai", "上海 → 纽约",
       "Istanbul → NYC", "東京 → パリ", "방콕 → 서울", "دبي → لندن",
-      "मुंबई → सिंगापुर", "北京→洛杉矶", "القاهرة → دبي"
+      "मुंबई → سिंगापुर", "北京→洛杉矶", "القاهرة → دبي"
     ];
 
     const bagTypes = [
@@ -1186,9 +742,9 @@
       card.className = "digit-card";
       card.dataset.digit = initialDigit;
       card.innerHTML = `
-        <div class="digit-top">${initialDigit}</div>
-        <div class="digit-bottom">${initialDigit}</div>
-        <div class="digit-flip">${initialDigit}</div>
+        <div class="digit-top"><span class="digit-text">${initialDigit}</span></div>
+        <div class="digit-bottom"><span class="digit-text">${initialDigit}</span></div>
+        <div class="digit-flip"><span class="digit-text">${initialDigit}</span></div>
       `;
       return card;
     }
@@ -1223,15 +779,19 @@
       const current = card.dataset.digit;
       if (current === nextDigit) return;
 
-      flip.textContent = current;
-      top.textContent = current;
+      const topText = top.querySelector(".digit-text");
+      const bottomText = bottom.querySelector(".digit-text");
+      const flipText = flip.querySelector(".digit-text");
+
+      flipText.textContent = current;
+      topText.textContent = current;
       card.classList.remove("flip");
       void card.offsetWidth;
       card.classList.add("flip");
 
       setTimeout(() => {
-        top.textContent = nextDigit;
-        bottom.textContent = nextDigit;
+        topText.textContent = nextDigit;
+        bottomText.textContent = nextDigit;
         card.dataset.digit = nextDigit;
       }, 210);
 
